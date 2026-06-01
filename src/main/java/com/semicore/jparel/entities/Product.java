@@ -1,6 +1,9 @@
 package com.semicore.jparel.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -20,11 +23,17 @@ public class Product {
     private String description;
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinColumn(name = "prod_price_info_id", referencedColumnName = "price_info_id", unique = true)
+    @JoinColumn(name = "price_prod_id", referencedColumnName = "price_info_id")
     private PriceInfo priceInfo;
 
-        // Getters and setters
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ProdSpec> specs;
 
+    @ManyToMany(mappedBy = "products")
+    @JsonIgnore
+    private List<PurchaseOrder> purchaseOrders;
+
+    // Getters and setters
     public Long getId() {
         return id;
     }
@@ -63,5 +72,21 @@ public class Product {
 
     public void setPriceInfo(PriceInfo priceInfo) {
         this.priceInfo = priceInfo;
+    }
+
+    public List<ProdSpec> getSpecs() {
+        return specs;
+    }
+
+    public void setSpecs(List<ProdSpec> specs) {
+        this.specs = specs;
+    }
+
+    public List<PurchaseOrder> getPurchaseOrders() {
+        return purchaseOrders;
+    }
+
+    public void setPurchaseOrders(List<PurchaseOrder> purchaseOrders) {
+        this.purchaseOrders = purchaseOrders;
     }
 }

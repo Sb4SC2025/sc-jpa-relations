@@ -20,6 +20,10 @@ public class PriceInfo {
     @Column(name = "sell_price")
     private Double sellPrice;
 
+/*    @OneToOne
+    @JoinColumn(name = "price_prod_id", referencedColumnName = "prod_id")
+    private Product product;*/
+
     public Integer getPricInfoId() {
         return pricInfoId;
     }
@@ -51,4 +55,12 @@ public class PriceInfo {
     public void setSellPrice(Double sellPrice) {
         this.sellPrice = sellPrice;
     }
+/*
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }*/
 }
