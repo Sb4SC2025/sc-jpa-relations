@@ -3,6 +3,7 @@ package com.semicore.jparel.services.impl;
 import com.semicore.jparel.entities.PurchaseOrder;
 import com.semicore.jparel.repositories.PurchaseOrderRepository;
 import com.semicore.jparel.services.PurchaseOrderService;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     }
 
     @Override
+    @Transactional
     public PurchaseOrder create(PurchaseOrder purchaseOrder) {
         return purchaseOrderRepository.save(purchaseOrder);
     }

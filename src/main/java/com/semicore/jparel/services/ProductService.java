@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface ProductService {
     List<Product> getAllProducts();
-
+    void printAppInfo();
     Product addProduct(Product product);
 }
