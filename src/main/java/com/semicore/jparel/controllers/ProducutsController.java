@@ -2,6 +2,7 @@ package com.semicore.jparel.controllers;
 
 import com.semicore.jparel.entities.Product;
 import com.semicore.jparel.services.ProductService;
+import com.semicore.jparel.utils.PropsUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +16,9 @@ public class ProducutsController {
     @Autowired
     private ProductService productService;
 
-    @Value("${scecom.app.name}") // Injecting application name from properties file
+    @Autowired
+    private PropsUtil propsUtil;
+    /*@Value("${scecom.app.name}") // Injecting application name from properties file
     // using SPEL - Spring Expression Language
     private String applicationName;
 
@@ -24,15 +27,19 @@ public class ProducutsController {
     @Value("${scecom.app.description}") // Injecting application description from properties file
     private String applicationDescription;
     @Value("${scecom.message}") // Injecting a custom message from properties file
-    private String message;
+    private String message;*/
 
     @GetMapping("/props")
     public String props(){
         productService.printAppInfo();
-        return "<h1>" + applicationName + "</h1>" +
+       /* return "<h1>" + applicationName + "</h1>" +
                 "<h2>Version: " + applicationVersion + "</h2>" +
                 "<p>" + applicationDescription + "</p>" +
-                "<p>Message: " + message + "</p>";
+                "<p>Message: " + message + "</p>";*/
+        return "<h1>" + propsUtil.getApplicationName() + "</h1>" +
+                "<h2>Version: " + propsUtil.getApplicationVersion() + "</h2>" +
+                "<p>" + propsUtil.getApplicationDescription() + "</p>" +
+                "<p>Message: " + propsUtil.getMessage() + "</p>";
     }
 
     @GetMapping("/all")
@@ -50,7 +57,7 @@ public class ProducutsController {
     public ProductService getProductService() {
         return productService;
     }
-
+/*
     public void setProductService(ProductService productService) {
         this.productService = productService;
     }
@@ -85,5 +92,5 @@ public class ProducutsController {
 
     public void setMessage(String message) {
         this.message = message;
-    }
+    }*/
 }
