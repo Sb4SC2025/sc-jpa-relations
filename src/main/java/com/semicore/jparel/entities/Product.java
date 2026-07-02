@@ -2,9 +2,11 @@ package com.semicore.jparel.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "products")
 public class Product {
@@ -34,7 +36,7 @@ public class Product {
     private List<PurchaseOrder> purchaseOrders;
 
     // Getters and setters
-    public Long getId() {
+ /*   public Long getId() {
         return id;
     }
 
@@ -89,4 +91,6 @@ public class Product {
     public void setPurchaseOrders(List<PurchaseOrder> purchaseOrders) {
         this.purchaseOrders = purchaseOrders;
     }
+
+  */
 }

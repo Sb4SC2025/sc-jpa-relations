@@ -1,10 +1,11 @@
 package com.semicore.jparel.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "purchase_orders")
 public class PurchaseOrder {
@@ -23,7 +24,7 @@ public class PurchaseOrder {
         inverseJoinColumns = {@JoinColumn(name = "product_id")}
     )
     private List<Product> products;
-
+/*
     public int getId() {
         return id;
     }
@@ -47,4 +48,6 @@ public class PurchaseOrder {
     public void setProducts(List<Product> products) {
         this.products = products;
     }
+
+ */
 }

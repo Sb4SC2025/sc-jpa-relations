@@ -3,7 +3,15 @@ package com.semicore.jparel.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Data
+@NoArgsConstructor
+//@Setter
+//@Getter
 @Entity
 @Table(name = "prod_specs")
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -24,7 +32,7 @@ public class ProdSpec {
         @JoinColumn(name = "prod_id")
         @JsonIgnore
         private Product product;
-
+/*
     public ProdSpec() {
     }
 
@@ -65,5 +73,5 @@ public class ProdSpec {
             this.specValue = specValue;
         }
 
-
+*/
 }
